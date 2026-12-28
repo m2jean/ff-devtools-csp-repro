@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">
+  <title>Firefox DevTools CSP Source Load Repro</title>
+</head>
+<body>
+  <h1>Firefox DevTools CSP Source Load Repro</h1>
+  <ol>
+    <li>Load this page in Firefox with DevTools <strong>closed</strong>.</li>
+    <li>Open DevTools &rarr; <strong>Debugger</strong> and select <code>(index)</code> in the Sources tree.</li>
+  </ol>
+  <p>
+    <strong>Expected:</strong> Debugger displays the HTML source.<br>
+    <strong>Actual (Firefox 153+):</strong> <code>Error loading this URI: ... NS_ERROR_CONTENT_BLOCKED</code>, and Console logs a <code>default-src 'none'</code> CSP violation for this page's URL.
+  </p>
+  <script>
+    console.log("inline script executed");
+  </script>
+</body>
+</html>
