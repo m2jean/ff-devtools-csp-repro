@@ -2,21 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">
-  <title>Firefox DevTools CSP Source Load Repro</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:">
+  <link rel="icon" href="data:,">
+  <title>Firefox DevTools Debugger CSP Repro</title>
 </head>
 <body>
-  <h1>Firefox DevTools CSP Source Load Repro</h1>
+  <h1>Firefox DevTools Debugger CSP Repro</h1>
   <ol>
-    <li>Load this page in Firefox with DevTools <strong>closed</strong>.</li>
-    <li>Open DevTools &rarr; <strong>Debugger</strong> and select <code>(index)</code> in the Sources tree.</li>
+    <li>Load this page with DevTools <strong>closed</strong>. (If DevTools was already open during load or reload, close DevTools, reload the page, and then open DevTools.)</li>
+    <li>Open DevTools Debugger (<code>Ctrl+Shift+Z</code> / <code>Cmd+Option+Z</code>, or <code>F12</code> &rarr; <strong>Debugger</strong>).</li>
+    <li>In the <strong>Sources</strong> pane, expand this site and click <code>(index)</code>.</li>
   </ol>
-  <p>
-    <strong>Expected:</strong> Debugger displays the HTML source.<br>
-    <strong>Actual (Firefox 153+):</strong> <code>Error loading this URI: ... NS_ERROR_CONTENT_BLOCKED</code>, and Console logs a <code>default-src 'none'</code> CSP violation for this page's URL.
-  </p>
   <script>
-    console.log("inline script executed");
+    // Keep a function closure alive so SpiderMonkey GC does not collect this inline script before Debugger opens.
+    window.addEventListener("click", function keepScriptAlive() {});
   </script>
 </body>
 </html>
